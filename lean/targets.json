@@ -24,6 +24,30 @@
           "value": "该猜想询问，对于受约束张量混合的任意权重，取对齐纯态能否同时最大化所有阶的 Fan 范数。若猜想成立，论文所讨论的每个连续凸酉不变目标函数都可取同一最优点。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty subsystem has a one-dimensional tensor space and the empty complement contributes the scalar identity. Zero weights and repeated reference eigenvalues are allowed. When there are zero sites or the local dimension is one, both mixtures are the scalar one and the identity unitary witnesses equality.",
+        "correspondence": {
+          "conclusion": "For each such choice the decreasing spectrum of the aligned mixture majorizes the decreasing spectrum of the competitor. The Lean equality has the competitor on its left and a convex sum of unitary conjugates of the aligned matrix on its right.",
+          "correspondence": "An ordered orthonormal eigenbasis of the reference state can begin with the specified top vector, including in a repeated top eigenspace. Applying the same local change of basis at all sites preserves the comparison and represents each subsystem vector by its complex amplitudes. The finite unitary family realizes the exact spectral order.",
+          "definitions": "Definition Three dot One places the free state on each selected subsystem and copies the common reference state to its complement. Equation One in Section Two gives eigenvalue prefix inequalities and full sum equality. Equation Three in that section gives the equivalent finite unitary mixture.",
+          "hypotheses": "The target ranges over every positive local dimension, every finite site count, every reference density operator with a chosen unit top eigenvector, every probability weight on the subsets and one independent unit vector per subsystem. The diagonal coordinates retain every reference spectrum and every competitor.",
+          "reviewer": "site-review-f_8CVUIf9ShoIfA_1Gk-MNQpNGG_N-G3lKOCj1_gJ-8",
+          "scope": "This is the universal spectral comparison for the common reference state tensor family in the March 2024 arXiv version. The paper treats the earlier entropy conjecture as motivation and poses a separate ordered word Schatten norm question in Section Six.",
+          "source_statement": "Conjecture Three dot Five on page fifteen of the fixed arXiv version asserts that the aligned tuple is more aligned than every pure state tuple. Definition Three dot Four expands that claim into spectral majorization for every common probability distribution."
+        },
+        "dependencies": "The correspondence uses finite-dimensional Hermitian diagonalization, the alignment definition from Section Three and the mixed-unitary characterization of spectral majorization from Section Two. The frozen Lean statement imports Mathlib and declares the comparison directly.",
+        "domains": "The full basis is indexed by functions from the sites to the local basis. The basis for a subsystem uses functions on its subtype of sites. Probability weights and eigenvalues are real, and state amplitudes and matrix entries are complex.",
+        "evidence": {
+          "audit_sha256": "f7cd15f3d9791e78121e1914a3cde1ac2b827f620375f8cf1e9155e75af32ada",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2409749c59514089daa5d3a4d392797fb385cbf979f501b1e3a5158d15b66b6b"
+        },
+        "nonvacuity": "Every positive dimension and site count admits a density reference state, a probability weight concentrated on any chosen subset, and a unit basis vector for each subsystem. The hypotheses also allow mixed reference states, multiple nonzero weights, and entangled pure states on multi-site subsystems.",
+        "preparer": "site-publication-11c4058cbe7394e7338c7bfd1bd5bc09c826a04c",
+        "reviewer": "site-review-f_8CVUIf9ShoIfA_1Gk-MNQpNGG_N-G3lKOCj1_gJ-8",
+        "source_sha256": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b",
+        "target_digest": "b95c7cf0b4e4a995be3f02e2c087c97d2ef11634fde67df40c75d88ebe403698"
+      },
       "source": {
         "authors": [
           "Mohammad A. Alhejji",
@@ -35,7 +59,7 @@
         "revision": "11c4058cbe7394e7338c7bfd1bd5bc09c826a04c",
         "sha256": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b95c7cf0b4e4a995be3f02e2c087c97d2ef11634fde67df40c75d88ebe403698"
     }
   }

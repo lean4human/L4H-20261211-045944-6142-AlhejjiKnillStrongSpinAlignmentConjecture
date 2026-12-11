@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be an arbitrary local dimension and $n$ an arbitrary nonnegative integer counting the sites. Write $[n]=\\{1,\\ldots,n\\}$, $I^c=[n]\\setminus I$, and $H_I=\\bigotimes_{i\\in I}\\mathbb C^d$. Let $Q$ be any positive semidefinite operator of trace one on $\\mathbb C^d$ and let $q_1$ be any unit eigenvector for its largest eigenvalue. Write $P=|q_1\\rangle\\langle q_1|$.",
+      "id": "reference-state",
+      "lean_fragment": "  ∀ (dimensionOffset siteCount : ℕ),\n    let LocalIndex := Fin (dimensionOffset + 1)\n    let Site := Fin siteCount\n    let BasisIndex := Site → LocalIndex\n    let SubsystemIndex (I : Finset Site) := {j : Site // j ∈ I} → LocalIndex\n    ∀ (spectrum : LocalIndex → ℝ),\n      (∀ a, 0 ≤ spectrum a) →\n      (∀ a b, a ≤ b → spectrum b ≤ spectrum a) →\n      Finset.univ.sum spectrum = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(\\mu_I)_{I\\subseteq[n]}$ be any probability distribution on the subsets of $[n]$, so $\\mu_I\\ge 0$ and $\\sum_{I\\subseteq[n]}\\mu_I=1$.",
+      "id": "subset-probabilities",
+      "lean_fragment": "      ∀ (weights : Finset Site → ℝ),\n        (∀ I, 0 ≤ weights I) →\n        Finset.univ.sum weights = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently for each $I\\subseteq[n]$, let $\\psi_I$ be any unit vector in $H_I$. In each tensor product below, the operators on $I$ and $I^c$ act on their indicated sites. The empty tensor product is the scalar identity.",
+      "id": "subsystem-pure-states",
+      "lean_fragment": "        ∀ (vectors : (I : Finset Site) → SubsystemIndex I → ℂ),\n          (∀ I, Finset.univ.sum (fun x : SubsystemIndex I =>\n            Complex.normSq (vectors I x)) = 1) →\n          let firstVector : LocalIndex → ℂ := fun a => if a = 0 then 1 else 0\n          let backgroundEntry (I : Finset Site) (x y : BasisIndex) : ℂ :=\n            (Finset.univ \\ I).prod\n              (fun j => if x j = y j then (spectrum (x j) : ℂ) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the two alignment operators on the full tensor product.\n\n$$\nA=\\sum_{I\\subseteq[n]}\\mu_I P^{\\otimes I}\\otimes Q^{\\otimes I^c},\n\\qquad\nB=\\sum_{I\\subseteq[n]}\\mu_I |\\psi_I\\rangle\\langle\\psi_I|\\otimes Q^{\\otimes I^c}.\n$$",
+      "id": "alignment-operators",
+      "lean_fragment": "          let firstVector : LocalIndex → ℂ := fun a => if a = 0 then 1 else 0\n          let backgroundEntry (I : Finset Site) (x y : BasisIndex) : ℂ :=\n            (Finset.univ \\ I).prod\n              (fun j => if x j = y j then (spectrum (x j) : ℂ) else 0)\n          let alignment (states : (I : Finset Site) → SubsystemIndex I → ℂ) :\n              Matrix BasisIndex BasisIndex ℂ :=\n            fun x y => Finset.univ.sum (fun I : Finset Site =>\n              (weights I : ℂ) *\n                (states I (fun j => x j.val) * star (states I (fun j => y j.val))) *\n                backgroundEntry I x y)\n          let aligned := alignment (fun I x =>\n            Finset.univ.prod (fun j : {j : Site // j ∈ I} => firstVector (x j)))\n          let competitor := alignment vectors",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a self-adjoint operator $X$, write $\\lambda_j(X)$ for its eigenvalues in nonincreasing order, counted with multiplicity. Does $A$ majorize $B$ spectrally for every choice above, so that the following relations always hold?\n\n$$\n\\sum_{j=1}^k\\lambda_j(A)\\ge\\sum_{j=1}^k\\lambda_j(B)\n\\quad\\text{for every }1\\le k<d^n,\n\\qquad\n\\sum_{j=1}^{d^n}\\lambda_j(A)=\\sum_{j=1}^{d^n}\\lambda_j(B)\n$$",
+      "id": "spectral-majorization",
+      "lean_fragment": "          ∃ (m : ℕ) (prob : Fin m → ℝ) (U : Fin m → Matrix BasisIndex BasisIndex ℂ),\n            (∀ t, 0 ≤ prob t) ∧\n            Finset.univ.sum prob = 1 ∧\n            (∀ t, (U t).conjTranspose * U t = 1 ∧ U t * (U t).conjTranspose = 1) ∧\n            competitor = Finset.univ.sum (fun t : Fin m =>\n              (prob t : ℂ) • (U t * aligned * (U t).conjTranspose))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-11c4058cbe7394e7338c7bfd1bd5bc09c826a04c",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full comparison of the spectra of the aligned mixture and each competing pure state mixture at shared weights. It expresses majorization as the existence of a finite probability mixture of unitary conjugates of the aligned matrix that equals the competitor.",
+      "credit": "Mohammad A. Alhejji and Emanuel Knill formulate the strong spin alignment conjecture as Conjecture Three dot Five in Towards a resolution of the spin alignment problem. Their March 2024 arXiv version credits Felix Leditzky and his coauthors with the earlier entropy minimization conjecture that motivated this strengthening.",
+      "motivation": "Selecting the free part of each term in a quantum state mixture changes the dispersion of the mixture even when the individual spectra are fixed. The conjecture asks whether choosing tensor powers of a top eigenvector of the common reference state gives a simultaneous maximum for every Fan norm.",
+      "statement": "Form the two alignment operators on the full tensor product.\n\n$$\nA=\\sum_{I\\subseteq[n]}\\mu_I P^{\\otimes I}\\otimes Q^{\\otimes I^c},\n\\qquad\nB=\\sum_{I\\subseteq[n]}\\mu_I |\\psi_I\\rangle\\langle\\psi_I|\\otimes Q^{\\otimes I^c}.\n$$\n\nFor a self-adjoint operator $X$, write $\\lambda_j(X)$ for its eigenvalues in nonincreasing order, counted with multiplicity. Does $A$ majorize $B$ spectrally for every choice above, so that the following relations always hold?\n\n$$\n\\sum_{j=1}^k\\lambda_j(A)\\ge\\sum_{j=1}^k\\lambda_j(B)\n\\quad\\text{for every }1\\le k<d^n,\n\\qquad\n\\sum_{j=1}^{d^n}\\lambda_j(A)=\\sum_{j=1}^{d^n}\\lambda_j(B)\n$$",
+      "title": "Strong spin alignment conjecture"
+    },
+    "zh": {
+      "contribution": "目标以同一组权重比较对齐混合和任意纯态元组所生成的竞争混合的完整谱。谱主序等价地表述为，竞争混合等于对齐矩阵的有限酉共轭概率混合。",
+      "credit": "Mohammad A. Alhejji 和 Emanuel Knill 在《Towards a resolution of the spin alignment problem》二〇二四年三月的 arXiv 版中将强自旋对齐猜想写为猜想三点五。该文将作为研究动机的较早熵最小化猜想归于 Felix Leditzky 及其合作者。",
+      "motivation": "即使混合中各分量的谱固定，选择各分量的自由态仍然会改变混合态的分散程度。猜想询问，取公共参考态最大特征值所对应单位特征向量的张量幂，能否同时使所有阶的 Fan 范数达到最大。",
+      "statement": "在全体位点的张量空间上构造两个对齐算子。\n\n$$\nA=\\sum_{I\\subseteq[n]}\\mu_I P^{\\otimes I}\\otimes Q^{\\otimes I^c},\n\\qquad\nB=\\sum_{I\\subseteq[n]}\\mu_I |\\psi_I\\rangle\\langle\\psi_I|\\otimes Q^{\\otimes I^c}.\n$$\n\n对自伴算子 $X$，记 $\\lambda_j(X)$ 为按非增顺序排列并计重数的特征值。对于所有满足上述条件的选择，下列谱主序关系是否总成立？\n\n$$\n\\sum_{j=1}^k\\lambda_j(A)\\ge\\sum_{j=1}^k\\lambda_j(B)\n\\quad(1\\le k<d^n),\n\\qquad\n\\sum_{j=1}^{d^n}\\lambda_j(A)=\\sum_{j=1}^{d^n}\\lambda_j(B)\n$$",
+      "title": "强自旋对齐猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045944-6142-AlhejjiKnillStrongSpinAlignmentConjecture",
+  "review_scope": {
+    "boundary_cases": "The empty subsystem has a one-dimensional tensor space and the empty complement contributes the scalar identity. Zero weights and repeated reference eigenvalues are allowed. When there are zero sites or the local dimension is one, both mixtures are the scalar one and the identity unitary witnesses equality.",
+    "correspondence": {
+      "conclusion": "For each such choice the decreasing spectrum of the aligned mixture majorizes the decreasing spectrum of the competitor. The Lean equality has the competitor on its left and a convex sum of unitary conjugates of the aligned matrix on its right.",
+      "correspondence": "An ordered orthonormal eigenbasis of the reference state can begin with the specified top vector, including in a repeated top eigenspace. Applying the same local change of basis at all sites preserves the comparison and represents each subsystem vector by its complex amplitudes. The finite unitary family realizes the exact spectral order.",
+      "definitions": "Definition Three dot One places the free state on each selected subsystem and copies the common reference state to its complement. Equation One in Section Two gives eigenvalue prefix inequalities and full sum equality. Equation Three in that section gives the equivalent finite unitary mixture.",
+      "hypotheses": "The target ranges over every positive local dimension, every finite site count, every reference density operator with a chosen unit top eigenvector, every probability weight on the subsets and one independent unit vector per subsystem. The diagonal coordinates retain every reference spectrum and every competitor.",
+      "reviewer": "site-review-f_8CVUIf9ShoIfA_1Gk-MNQpNGG_N-G3lKOCj1_gJ-8",
+      "scope": "This is the universal spectral comparison for the common reference state tensor family in the March 2024 arXiv version. The paper treats the earlier entropy conjecture as motivation and poses a separate ordered word Schatten norm question in Section Six.",
+      "source_statement": "Conjecture Three dot Five on page fifteen of the fixed arXiv version asserts that the aligned tuple is more aligned than every pure state tuple. Definition Three dot Four expands that claim into spectral majorization for every common probability distribution."
+    },
+    "dependencies": "The correspondence uses finite-dimensional Hermitian diagonalization, the alignment definition from Section Three and the mixed-unitary characterization of spectral majorization from Section Two. The frozen Lean statement imports Mathlib and declares the comparison directly.",
+    "domains": "The full basis is indexed by functions from the sites to the local basis. The basis for a subsystem uses functions on its subtype of sites. Probability weights and eigenvalues are real, and state amplitudes and matrix entries are complex.",
+    "nonvacuity": "Every positive dimension and site count admits a density reference state, a probability weight concentrated on any chosen subset, and a unit basis vector for each subsystem. The hypotheses also allow mixed reference states, multiple nonzero weights, and entangled pure states on multi-site subsystems.",
+    "preparer": "site-publication-11c4058cbe7394e7338c7bfd1bd5bc09c826a04c",
+    "reviewer": "site-review-f_8CVUIf9ShoIfA_1Gk-MNQpNGG_N-G3lKOCj1_gJ-8",
+    "source_sha256": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b",
+    "target_digest": "b95c7cf0b4e4a995be3f02e2c087c97d2ef11634fde67df40c75d88ebe403698"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad A. Alhejji",
+      "Emanuel Knill"
+    ],
+    "locator": "Conjecture Three dot Five on page 15 of the arXiv PDF, with Definition Three dot One on page 12 and Definition Three dot Four on page 15.",
+    "path": "README.md",
+    "prior_credit": "Mohammad A. Alhejji and Emanuel Knill posed the strong spin alignment conjecture in Towards a resolution of the spin alignment problem.",
+    "revision": "11c4058cbe7394e7338c7bfd1bd5bc09c826a04c",
+    "sha256": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b"
+  },
+  "source_digest": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b",
+  "sources": {
+    "README.md": {
+      "sha256": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (dimensionOffset siteCount : ℕ),\n    let LocalIndex := Fin (dimensionOffset + 1)\n    let Site := Fin siteCount\n    let BasisIndex := Site → LocalIndex\n    let SubsystemIndex (I : Finset Site) := {j : Site // j ∈ I} → LocalIndex\n    ∀ (spectrum : LocalIndex → ℝ),\n      (∀ a, 0 ≤ spectrum a) →\n      (∀ a b, a ≤ b → spectrum b ≤ spectrum a) →\n      Finset.univ.sum spectrum = 1 →\n      ∀ (weights : Finset Site → ℝ),\n        (∀ I, 0 ≤ weights I) →\n        Finset.univ.sum weights = 1 →\n        ∀ (vectors : (I : Finset Site) → SubsystemIndex I → ℂ),\n          (∀ I, Finset.univ.sum (fun x : SubsystemIndex I =>\n            Complex.normSq (vectors I x)) = 1) →\n          let firstVector : LocalIndex → ℂ := fun a => if a = 0 then 1 else 0\n          let backgroundEntry (I : Finset Site) (x y : BasisIndex) : ℂ :=\n            (Finset.univ \\ I).prod\n              (fun j => if x j = y j then (spectrum (x j) : ℂ) else 0)\n          let alignment (states : (I : Finset Site) → SubsystemIndex I → ℂ) :\n              Matrix BasisIndex BasisIndex ℂ :=\n            fun x y => Finset.univ.sum (fun I : Finset Site =>\n              (weights I : ℂ) *\n                (states I (fun j => x j.val) * star (states I (fun j => y j.val))) *\n                backgroundEntry I x y)\n          let aligned := alignment (fun I x =>\n            Finset.univ.prod (fun j : {j : Site // j ∈ I} => firstVector (x j)))\n          let competitor := alignment vectors\n          ∃ (m : ℕ) (prob : Fin m → ℝ) (U : Fin m → Matrix BasisIndex BasisIndex ℂ),\n            (∀ t, 0 ≤ prob t) ∧\n            Finset.univ.sum prob = 1 ∧\n            (∀ t, (U t).conjTranspose * U t = 1 ∧ U t * (U t).conjTranspose = 1) ∧\n            competitor = Finset.univ.sum (fun t : Fin m =>\n              (prob t : ℂ) • (U t * aligned * (U t).conjTranspose))\n",
+    "state": "preparing",
+    "target_digest": "b95c7cf0b4e4a995be3f02e2c087c97d2ef11634fde67df40c75d88ebe403698"
+  },
+  "target_id": "proposition"
+}
