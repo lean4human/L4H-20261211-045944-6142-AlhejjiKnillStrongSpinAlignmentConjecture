@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension is at least one so the first label always exists. A repeated top eigenvalue allows any prescribed unit vector in the top eigenspace as the first basis vector.",
+      "clause": "reference-state",
+      "conclusion": "Every permitted reference operator and its designated maximal unit eigenvector admit these coordinates. The resulting tensor change of basis preserves both mixture spectra.",
+      "definitions": "The full basis consists of site label functions and the subsystem basis restricts their domain to the selected sites. The first local basis vector represents the chosen maximal eigenvector and yields its pure projector.",
+      "dependencies": "Hermitian diagonalization supplies an ordered orthonormal eigenbasis extending the prescribed top vector. Definition Three dot One gives the shared reference state and Section Two defines density states.",
+      "hypotheses": "The spectrum is nonnegative, nonincreasing and has total one. These conditions give a diagonal positive semidefinite matrix of trace one, with the first coordinate at a largest eigenvalue.",
+      "nonvacuity": "A first-coordinate projection supplies a spectrum for every positive local dimension, and the uniform spectrum supplies a mixed reference state whenever the dimension exceeds one.",
+      "quantifiers": "The natural dimension offset ranges over exactly the positive local dimensions. The site count ranges over finite sizes and the spectrum ranges over all ordered probability lists of the selected dimension.",
+      "scope_and_credit": "The reference-state family is the one used by Alhejji and Knill in their original strong conjecture. Its coordinates range over both pure and mixed reference states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full subsets both participate in the sum. Zero coefficients are permitted, and with zero sites the sole coefficient is one.",
+      "clause": "subset-probabilities",
+      "conclusion": "Each permitted distribution supplies the coefficients for both alignment operators, so the ordering is demanded for every distribution in Definition Three dot Four.",
+      "definitions": "The conditions that every weight is nonnegative and that their finite total equals one are precisely the probability condition on the subsets.",
+      "dependencies": "Definition Three dot One fixes the subset indexing of the alignment operator. Definition Three dot Four requires one common probability distribution for a comparison.",
+      "hypotheses": "Weights are independent of the competing vectors and the very same function of the subset is used for both mixtures. Matching weights implements the paired comparison.",
+      "nonvacuity": "Concentrating probability on the empty subset always gives an allowed distribution. For a nonempty site set two distinct subsets can both have positive weights.",
+      "quantifiers": "The weights vary universally over all real functions on finite subsets of the site type. The finite sum over all such subsets covers the entire power set.",
+      "scope_and_credit": "The quantified probability distribution is part of Alhejji and Knill’s definition of more aligned. The frozen hypotheses impose the full probability simplex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subsystem has one basis label and any unit scalar yields the scalar projector one. For the full subsystem the product of complementary entries is one.",
+      "clause": "subsystem-pure-states",
+      "conclusion": "Every pure-state competitor admitted by the conjecture is represented by its normalized amplitudes. The complex conjugate in the outer product makes the representation independent of the vector phase.",
+      "definitions": "The sum of the squared absolute values of the amplitudes is one. The resulting vector represents a pure state through its rank-one orthogonal projector.",
+      "dependencies": "Definition Three dot One supplies the complementary tensor placement. Lemma Three dot Two explains the pure-state reduction, and Conjecture Three dot Five specifies pure state tuples.",
+      "hypotheses": "Unit normalization is required for each subsystem, even when its probability weight is zero. The reference factors occupy precisely the complementary sites.",
+      "nonvacuity": "The function with amplitude one on the all-first basis label and zero elsewhere is defined and normalized on each subsystem, including the empty one.",
+      "quantifiers": "For every subset the target independently supplies a function into the complex numbers indexed by its subsystem basis. This is universal over all pure state choices.",
+      "scope_and_credit": "Alhejji and Knill allow arbitrary pure states on selected sites. Multi-site subsystem vectors may be entangled, and a single reference state is repeated on the complement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complement of the empty subset carries the entire reference tensor power. The complement of the full subset contributes one. Reordering sites to read the factors as matrices is implemented by a common basis permutation.",
+      "clause": "alignment-operators",
+      "conclusion": "The first mixture is the aligned matrix and the second is the matrix of the arbitrary pure-state tuple. The aligned and competing terms have matching spectra subset by subset.",
+      "definitions": "Each summand uses a complex amplitude times the conjugate of the other amplitude, multiplied by diagonal reference factors at the complementary sites. The product of first-vector amplitudes yields the aligned tensor power.",
+      "dependencies": "Equation One in Section Three gives the placement of the reference factor and the sum. The conjecture identifies the particular common first-vector choice for the aligned family.",
+      "hypotheses": "Unit state vectors and normalized nonnegative reference eigenvalues make each summand a trace-one positive operator before weighting. Paired pure projectors have identical rank-one spectra.",
+      "nonvacuity": "The aligned product vector is a legitimate normalized competitor on every subsystem. Other normalized vectors on nontrivial subsystems remain freely selectable.",
+      "quantifiers": "For every pair of full basis labels, both matrix entries sum over all site subsets. They use the same weights and the same complementary reference matrix entries.",
+      "scope_and_credit": "Both matrices come from Alhejji and Knill’s constrained mixtures and use their common reference state. Paired spectral equality holds automatically because both pure factors are rank-one projectors on equal-dimensional spaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the proper prefix conditions are empty and both traces are one. The witness size cannot be zero since a sum indexed by the empty type is zero.",
+      "clause": "spectral-majorization",
+      "conclusion": "The competitor equals a convex combination of unitary conjugates of the aligned matrix. The direction gives the larger eigenvalue prefixes to the aligned matrix and preserves total trace.",
+      "definitions": "Eigenvalues in the manuscript are decreasing with multiplicities. The proper prefix inequalities and equality of the complete sums are the spectral majorization relation.",
+      "dependencies": "Equation Three in Section Two states the equivalence between spectral majorization and convex combinations of unitary conjugates. Its witness family is finite for finite-dimensional matrices.",
+      "hypotheses": "The compared matrices are Hermitian density matrices on the same space. The inner witnesses have nonnegative coefficients with sum one and satisfy both unitary identities.",
+      "nonvacuity": "The witness is available for equal mixtures by taking a single identity unitary of weight one. Other admissible mixtures still require the full comparison.",
+      "quantifiers": "After the universal inputs and hypotheses, the target existentially chooses a finite family size, probability coefficients, and unitary matrices on the full tensor space.",
+      "scope_and_credit": "This is Conjecture Three dot Five as stated by Alhejji and Knill. The Trureturing ordered word refutation addresses the separate Schatten norm implication in Section Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2409749c59514089daa5d3a4d392797fb385cbf979f501b1e3a5158d15b66b6b",
+  "repository": "lean4human/L4H-20261211-045944-6142-AlhejjiKnillStrongSpinAlignmentConjecture",
+  "reviewer_operation": "site-review-f_8CVUIf9ShoIfA_1Gk-MNQpNGG_N-G3lKOCj1_gJ-8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover all site and local dimensions, reference states and chosen top vectors, subset probabilities, all independent pure-state choices, both alignment mixtures, and their complete spectral ordering. Pairwise spectral matching follows from the rank-one factors and identical reference factors. The mixed-unitary condition is equivalent to the full decreasing eigenvalue comparison, including total trace equality. The original conjecture covers arbitrary shared subset weights.",
+  "source_digest": "a7d7cd01c54b3eec498736c303fb5e1059adbd00884f60606a6f8bfe5886ee2b",
+  "target_id": "proposition"
+}
